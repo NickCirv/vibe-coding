@@ -1,0 +1,33 @@
+{
+  "name": "vibe-coding",
+  "version": "1.0.0",
+  "description": "Type English. Ship code. Track the ratio.",
+  "type": "module",
+  "license": "MIT",
+  "author": "NickCirv",
+  "bin": {
+    "vibe-coding": "./bin/vibe.js"
+  },
+  "main": "./src/index.js",
+  "files": [
+    "bin/",
+    "src/",
+    "banner.svg"
+  ],
+  "dependencies": {
+    "chalk": "^5.3.0",
+    "commander": "^12.1.0",
+    "fs-extra": "^11.2.0"
+  },
+  "keywords": [
+    "claude",
+    "ai",
+    "vibe-coding",
+    "productivity",
+    "tracking"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NickCirv/vibe-coding"
+  }
+}
