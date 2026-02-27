@@ -4,7 +4,15 @@
 
 > Type English. Ship code. Track the ratio.
 
-Stop counting lines of code written. Start counting lines of English typed.
+[![npm version](https://img.shields.io/npm/v/vibe-coding?color=34D399&label=npm)](https://www.npmjs.com/package/vibe-coding)
+[![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/NickCirv/vibe-coding?style=flat)](https://github.com/NickCirv/vibe-coding/stargazers)
+
+## The Problem
+
+You tell Claude what to build. Claude writes the code. But nobody's measuring the ratio. How many words did you type to ship 2,847 lines? What's your personal multiplier? Is it going up?
+
+Stop counting lines of code written. Start counting lines of English typed. That's the real metric now.
 
 ## Quick Start
 
@@ -19,83 +27,89 @@ npx vibe-coding stats
 npx vibe-coding badge
 ```
 
-## Your Vibe Score
+No API key needed — wraps Claude Code and reads git diffs locally.
 
-After each session, you get your typing-to-code ratio:
+## Example Output
+
+### Session End
 
 ```
-Words typed:     43
-Lines generated: 2,847
-Ratio:           66:1 🔥
+  ╭───────────────────────────────────────╮
+  │         VIBE CODING STATS             │
+  ├───────────────────────────────────────┤
+  │  Latest Session  2026-02-27           │
+  │  Words typed:        43               │
+  │  Lines generated:    2,847            │
+  │  Ratio:              66:1 🔥          │
+  │  Duration:           47m              │
+  │  Files changed:      12               │
+  ├───────────────────────────────────────┤
+  │  All Time                             │
+  │  Total sessions:     23               │
+  │  Total words:        891              │
+  │  Total lines:        47,293           │
+  │  Lifetime ratio:     53:1             │
+  │  Time saved:         ~1,182 hours     │
+  ╰───────────────────────────────────────╯
 ```
 
-That means for every word you typed, Claude generated 66 lines of production code.
+### Badge Mode
 
-## The Badge
+```bash
+$ npx vibe-coding badge
 
-Add to your README:
+  Badge written to vibe-badge.svg
+  Add to your README:
+
+  ![Vibe Ratio](vibe-badge.svg)
+```
 
 ![Vibe Ratio](https://img.shields.io/badge/vibe_ratio-66:1-brightgreen)
 
-```markdown
-![Vibe Ratio](vibe-badge.svg)
-```
+## Features
+
+- Wraps Claude Code and tracks every English instruction you type
+- Counts lines generated via `git diff --stat` after each change
+- Calculates your personal typing-to-code multiplier
+- Session history saved to `~/.vibe-coding/sessions.json`
+- Generates a shareable SVG badge for your README
+- Estimates time saved vs manual coding (baseline: 40 lines/hour)
+- All Time stats across every session
 
 ## How It Works
 
-`vibe-coding start` wraps a Claude Code session and tracks two things simultaneously:
-
-1. **Words typed** — every line you send to Claude counts
-2. **Lines generated** — watches the file system and reads `git diff --stat` after each change
-
-At the end of the session, your stats are saved to `~/.vibe-coding/sessions.json`.
+1. `npx vibe-coding start` launches Claude Code inside a tracked wrapper
+2. Every line you type is counted as "words typed"
+3. After each Claude Code change, `git diff --stat` is read for lines generated
+4. At session end, ratio is calculated and saved to local history
+5. `stats` and `badge` commands pull from that history
 
 ## What Counts
 
-- **Words typed:** Your English instructions to Claude
+- **Words typed:** Your English instructions to Claude (not code you type manually)
 - **Lines generated:** Actual code changes tracked via git diff
-- **Time saved:** Estimated vs manual coding (~40 lines/hour baseline)
-
-## Stats Dashboard
-
-```
-╭───────────────────────────────────────╮
-│         VIBE CODING STATS             │
-├───────────────────────────────────────┤
-│  Latest Session  2026-02-27           │
-│  Words typed:        43               │
-│  Lines generated:    2,847            │
-│  Ratio:              66:1 🔥          │
-│  Duration:           47m              │
-│  Files changed:      12               │
-├───────────────────────────────────────┤
-│  All Time                             │
-│  Total sessions:     23               │
-│  Total words:        891              │
-│  Total lines:        47,293           │
-│  Lifetime ratio:     53:1             │
-│  Time saved:         ~1,182 hours     │
-╰───────────────────────────────────────╯
-```
+- **Time saved:** Estimated vs manual coding at ~40 lines/hour baseline
 
 ## Ratio Scale
 
 | Ratio | Rating |
 |-------|--------|
 | 50:1+ | Green — peak vibe |
-| 20:1–49:1 | Yellow — solid |
+| 20:1–49:1 | Yellow — solid session |
 | <20:1 | White — keep vibing |
 
 ## Requirements
 
 - [Claude Code](https://claude.ai/code) installed (`claude` in PATH)
 - Git repo in your project directory (for diff tracking)
+- Node.js 18+
 
-## Related
+## See Also
 
-- [100x-dev](https://github.com/NickCirv/100x-dev) — Full velocity dashboard
-- [one-prompt-saas](https://github.com/NickCirv/one-prompt-saas) — Ultimate vibe coding flex
+- [100x-dev](https://github.com/NickCirv/100x-dev) — Full velocity dashboard for AI-assisted development
+- [dev-journal](https://github.com/NickCirv/dev-journal) — Auto daily dev journal from your git history
+- [pr-poet](https://github.com/NickCirv/pr-poet) — PR descriptions that are actually good. Also: haikus.
 
 ## License
 
-MIT — NickCirv
+MIT — [NickCirv](https://github.com/NickCirv)
